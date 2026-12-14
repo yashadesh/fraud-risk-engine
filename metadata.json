@@ -1,0 +1,5 @@
+{
+  "name": "SentinelPay",
+  "description": "Real-time Fraud Operations Command Center with risk scoring, dynamic policy thresholds, and local SHAP explainability.",
+  "requestFramePermissions": []
+}

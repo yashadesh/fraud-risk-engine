@@ -6,7 +6,7 @@ import type {
 } from "@/types/command-center";
 
 export const MICROSERVICE_URL =
-  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "http://localhost:8000";
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, "") || "";
 
 const INR_PER_USD = 84.0;
 
