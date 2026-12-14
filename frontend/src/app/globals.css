@@ -1,0 +1,402 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #050816;
+  --bg-surface: #0b1120;
+  --accent-sky: #38bdf8;
+  --status-approved: #10b981;
+  --status-stepup: #f59e0b;
+  --status-blocked: #f43f5e;
+}
+
+html,
+body {
+  background-color: #050816;
+  color: #f1f5f9;
+  min-height: 100vh;
+}
+
+/* Subtle animated ambient lighting over obsidian canvas */
+@keyframes ambientDrift {
+  0%,
+  100% {
+    background-position: 0% 0%, 100% 0%;
+  }
+  50% {
+    background-position: 14% 6%, 86% 8%;
+  }
+}
+
+.sentinel-bg {
+  background-color: #050816;
+  background-image:
+    radial-gradient(1150px 540px at 18% -6%, rgba(56, 189, 248, 0.11), transparent 62%),
+    radial-gradient(900px 440px at 86% -10%, rgba(16, 185, 129, 0.065), transparent 58%);
+  background-size: 115% 115%, 115% 115%;
+  animation: ambientDrift 18s ease-in-out infinite;
+}
+
+/* Glassmorphic SentinelPay card with crisp hover lighting */
+.glass-card {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.9) 0%, rgba(11, 17, 32, 0.94) 100%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow:
+    0 14px 36px -14px rgba(2, 6, 23, 0.88),
+    inset 0 1px 0 0 rgba(56, 189, 248, 0.09);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.glass-card-interactive:hover {
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow:
+    0 18px 42px -12px rgba(2, 6, 23, 0.95),
+    0 0 28px -12px rgba(56, 189, 248, 0.22),
+    inset 0 1px 0 0 rgba(56, 189, 248, 0.16);
+  transform: translateY(-2px);
+}
+
+/* Tabular mono numbers everywhere */
+.font-mono-num {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision range sliders */
+input[type="range"].sentinel-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: rgba(30, 41, 59, 0.95);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].sentinel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #050816;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 2px 8px rgba(0, 0, 0, 0.6);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+input[type="range"].sentinel-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.25), 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+input[type="range"].sentinel-slider-amber::-webkit-slider-thumb {
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"].sentinel-slider-rose::-webkit-slider-thumb {
+  background: #f43f5e;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.4), 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+input[type="range"].sentinel-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #38bdf8;
+  border: 2px solid #050816;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+
+input[type="range"].sentinel-slider-amber::-moz-range-thumb {
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35);
+}
+
+input[type="range"].sentinel-slider-rose::-moz-range-thumb {
+  background: #f43f5e;
+  box-shadow: 0 0 0 2px rgba(244, 63, 94, 0.4);
+}
+
+/* Refined dark scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 22, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.4);
+}
+
+/* Keyframe micro-animations */
+@keyframes rowFlash {
+  0% {
+    opacity: 0.45;
+    transform: translateY(-4px);
+    background-color: rgba(56, 189, 248, 0.16);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: transparent;
+  }
+}
+
+@keyframes attackFlash {
+  0% {
+    opacity: 0.5;
+    transform: translateY(-5px);
+    background-color: rgba(244, 63, 94, 0.34);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-color: rgba(244, 63, 94, 0.06);
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    opacity: 0.5;
+    transform: translateX(36px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes radarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  45%,
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.animate-row-enter {
+  animation: rowFlash 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-attack-enter {
+  animation: attackFlash 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-up {
+  animation: fadeUp 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalPopIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 180ms ease-out both;
+}
+
+.animate-radar-spin {
+  animation: radarSpin 4s linear infinite;
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Pro Fraud Console Enhanced Animations */
+@keyframes scanBeam {
+  0% {
+    top: -12%;
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.92;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+  }
+}
+
+@keyframes arcFlow {
+  0% {
+    stroke-dashoffset: 36;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pingRipple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.65);
+    opacity: 0;
+  }
+}
+
+@keyframes eqPulse {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes barGrow {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes holoSweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes alertBannerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 1.65s cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+.animate-arc-flow {
+  stroke-dasharray: 4 5;
+  animation: arcFlow 1.35s linear infinite;
+}
+
+.animate-ping-ripple {
+  animation: pingRipple 2.1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 1.05s ease-in-out infinite;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrow 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-alert-banner {
+  animation: alertBannerIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.card-3d-stage {
+  perspective: 920px;
+}
+
+.card-holo-foil {
+  background: linear-gradient(
+    120deg,
+    transparent 18%,
+    rgba(56, 189, 248, 0.14) 38%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(16, 185, 129, 0.1) 58%,
+    transparent 78%
+  );
+  background-size: 220% 220%;
+  animation: holoSweep 7s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+

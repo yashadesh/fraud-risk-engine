@@ -1,0 +1,38 @@
+# Ignore VM home directory dotfiles at workspace root
+/.*
+!/.gitignore
+!/.github/
+/upload/
+/ml/
+
+# Raw Kaggle dataset (>100 MB — download via Kaggle or scripts/load_my_csv.sh)
+data/*.csv
+data/*.zip
+data/*.parquet
+!data/.gitkeep
+
+# Python / Backend
+**/__pycache__/
+*.py[cod]
+*$py.class
+**/.venv/
+venv/
+env/
+.pytest_cache/
+
+# Node / Next.js Frontend
+**/node_modules/
+**/.next/
+**/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
